@@ -29,6 +29,13 @@ return {
 
         -- Picker
         {
+            ";p",
+            function()
+                require("palette").open()
+            end,
+            desc = "Command Palette",
+        },
+        {
             ";f",
             function()
                 Snacks.picker.files()
