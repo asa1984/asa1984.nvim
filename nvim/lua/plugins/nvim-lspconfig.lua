@@ -9,9 +9,6 @@ return {
         -- Introduce `.neoconf.json`
         { name = "neoconf.nvim", dir = "@neoconf_nvim@", config = true },
 
-        -- LSP for Neovim config
-        { name = "neodev.nvim", dir = "@neodev_nvim@", opts = {} },
-
         -- JSON/YAML schema
         { name = "schemastore.nvim", dir = "@schemastore_nvim@" },
 

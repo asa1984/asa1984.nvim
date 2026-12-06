@@ -16,8 +16,17 @@ return {
         },
         sources = {
             per_filetype = {
+                lua = { inherit_defaults = true, "lazydev" },
                 markdown = { "snippets", "lsp", "path" },
                 mdx = { "snippets", "lsp", "path" },
+            },
+            providers = {
+                -- `require` paths and module annotations in Neovim Lua
+                lazydev = {
+                    name = "LazyDev",
+                    module = "lazydev.integrations.blink",
+                    score_offset = 100,
+                },
             },
         },
         snippets = { preset = "luasnip" },
