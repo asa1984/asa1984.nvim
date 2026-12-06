@@ -58,6 +58,14 @@ M.items = {
     { group = "LSP", label = "Document symbols", key = "gO", action = vim.lsp.buf.document_symbol },
     { group = "LSP", label = "Diagnostic at cursor", key = "<C-w>d", action = vim.diagnostic.open_float },
     { group = "LSP", label = "Workspace diagnostics", action = cmd("Trouble diagnostics toggle") },
+    {
+        group = "LSP",
+        label = "Toggle inline diagnostics",
+        key = "<leader>l",
+        action = function()
+            require("tiny-inline-diagnostic").toggle()
+        end,
+    },
     -- `:Noice history` shows nothing here, while noice opens `:messages` in a split
     { group = "LSP", label = "Message history", action = cmd("messages") },
 
