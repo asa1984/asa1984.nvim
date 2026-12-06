@@ -71,7 +71,10 @@ return {
             desc = "Notifications",
         },
 
-        -- LSP
+        -- LSP. References, implementations and type definitions take the
+        -- built-in `grr`/`gri`/`grt` (with `grn` rename, `gra` code action),
+        -- so `gr` no longer waits for `timeoutlen` and `gi`/`gt` keep their
+        -- built-in meaning.
         {
             "gd",
             function()
@@ -87,21 +90,21 @@ return {
             desc = "Goto Declaration",
         },
         {
-            "gr",
+            "grr",
             function()
                 Snacks.picker.lsp_references()
             end,
             desc = "References",
         },
         {
-            "gi",
+            "gri",
             function()
                 Snacks.picker.lsp_implementations()
             end,
             desc = "Goto Implementations",
         },
         {
-            "gt",
+            "grt",
             function()
                 Snacks.picker.lsp_type_definitions()
             end,

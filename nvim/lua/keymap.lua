@@ -11,6 +11,22 @@ vim.keymap.set("n", "k", "gk")
 -- Remove highlight
 vim.keymap.set("n", "<Leader><Space><Space>", "<Cmd>nohlsearch<CR>")
 
+-- Diagnostics: jump and show the message in a float (also `]d`/`[d`, `<C-w>d`)
+local function jump_diagnostic(count)
+    return function()
+        vim.diagnostic.jump({
+            count = count,
+            on_jump = function(diagnostic, bufnr)
+                if diagnostic then
+                    vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+                end
+            end,
+        })
+    end
+end
+vim.keymap.set("n", ";e", jump_diagnostic(1), { desc = "Jump to next diagnostic" })
+vim.keymap.set("n", ";E", jump_diagnostic(-1), { desc = "Jump to previous diagnostic" })
+
 -- -- Terminal
 vim.keymap.set("t", "<ESC>", "<C-\\><C-n>") -- Escape from terminal by ESC
 

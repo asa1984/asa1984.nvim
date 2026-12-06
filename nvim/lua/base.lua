@@ -40,6 +40,7 @@ vim.opt.laststatus = 3 -- Always show statusline
 vim.opt.showtabline = 2 -- Always show tabline
 vim.opt.signcolumn = "yes" -- Always show signcolumn
 vim.opt.termguicolors = true -- Enable 24-bit RGB colors
+vim.opt.winborder = "rounded" -- Border of floating windows (hover, signature help, diagnostics, ...)
 
 -- File
 vim.opt.backup = false

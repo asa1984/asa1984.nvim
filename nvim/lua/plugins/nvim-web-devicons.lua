@@ -1,4 +1,4 @@
--- File type icons, shared by Neo-tree, heirline and lspsaga
+-- File type icons, shared by Neo-tree and heirline
 return {
     name = "nvim-web-devicons",
     dir = "@nvim_web_devicons@",

@@ -28,6 +28,39 @@ end
 
 ---@type PaletteItem[]
 M.items = {
+    -- LSP (built-in keymaps, and snacks pickers on grr/gri/grt)
+    { group = "LSP", label = "Rename symbol", key = "grn", action = vim.lsp.buf.rename },
+    { group = "LSP", label = "Code action", key = "gra", action = vim.lsp.buf.code_action },
+    {
+        group = "LSP",
+        label = "References",
+        key = "grr",
+        action = function()
+            Snacks.picker.lsp_references()
+        end,
+    },
+    {
+        group = "LSP",
+        label = "Implementations",
+        key = "gri",
+        action = function()
+            Snacks.picker.lsp_implementations()
+        end,
+    },
+    {
+        group = "LSP",
+        label = "Type definitions",
+        key = "grt",
+        action = function()
+            Snacks.picker.lsp_type_definitions()
+        end,
+    },
+    { group = "LSP", label = "Document symbols", key = "gO", action = vim.lsp.buf.document_symbol },
+    { group = "LSP", label = "Diagnostic at cursor", key = "<C-w>d", action = vim.diagnostic.open_float },
+    { group = "LSP", label = "Workspace diagnostics", action = cmd("Trouble diagnostics toggle") },
+    -- `:Noice history` shows nothing here, while noice opens `:messages` in a split
+    { group = "LSP", label = "Message history", action = cmd("messages") },
+
     -- Review (CodeDiff)
     { group = "Review", label = "Uncommitted changes", key = "<leader>gd", action = cmd("CodeDiff") },
     {

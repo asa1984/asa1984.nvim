@@ -53,7 +53,6 @@ let
 
     # LSP
     SchemaStore-nvim
-    lspsaga-nvim
     lazydev-nvim
     neoconf-nvim
     tiny-inline-diagnostic-nvim
