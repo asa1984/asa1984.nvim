@@ -98,4 +98,24 @@ function M.find_node_modules_bin(binary_name, start_path)
     return binary_name
 end
 
+--- The branch that the current repository merges into, for reviewing all the
+--- changes of a branch: `origin/HEAD` (e.g. "origin/main") when the remote
+--- has one, otherwise the first of `main` and `master` that exists.
+---@return string|nil branch
+function M.git_base_branch()
+    local function git(args)
+        local result = vim.system(vim.list_extend({ "git" }, args), { text = true }):wait()
+        return result.code == 0 and vim.trim(result.stdout) or nil
+    end
+    local origin_head = git({ "rev-parse", "--abbrev-ref", "origin/HEAD" })
+    if origin_head and origin_head ~= "origin/HEAD" then
+        return origin_head
+    end
+    for _, branch in ipairs({ "main", "master" }) do
+        if git({ "rev-parse", "--verify", "--quiet", branch }) then
+            return branch
+        end
+    end
+end
+
 return M
