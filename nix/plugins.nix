@@ -53,9 +53,8 @@ let
 
     # LSP
     SchemaStore-nvim
-    lspsaga-nvim
+    lazydev-nvim
     neoconf-nvim
-    neodev-nvim
     tiny-inline-diagnostic-nvim
     trouble-nvim
 
@@ -71,8 +70,10 @@ let
     luasnip
 
     # Git
+    codediff-nvim
     gitsigns-nvim
     gitlinker-nvim
+    octo-nvim
 
     # UI
     alpha-nvim
@@ -91,7 +92,6 @@ let
     hmts-nvim
 
     # Internal libraries
-    dressing-nvim
     plenary-nvim
     promise-async
     render-markdown-nvim

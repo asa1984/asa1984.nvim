@@ -40,12 +40,27 @@ vim.opt.laststatus = 3 -- Always show statusline
 vim.opt.showtabline = 2 -- Always show tabline
 vim.opt.signcolumn = "yes" -- Always show signcolumn
 vim.opt.termguicolors = true -- Enable 24-bit RGB colors
+vim.opt.winborder = "rounded" -- Border of floating windows (hover, signature help, diagnostics, ...)
 
 -- File
 vim.opt.backup = false
 vim.opt.hidden = true
 vim.opt.swapfile = false
 vim.opt.updatetime = 500
+
+-- Reload files that change on disk, e.g. edits by a coding agent running in
+-- another pane. `autoread` only reloads when Neovim checks the file, which it
+-- does on its own only on FocusGained, so check on entering a buffer and when
+-- the cursor rests too. Buffers with unsaved changes are never overwritten.
+vim.opt.autoread = true
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHoldI" }, {
+    group = vim.api.nvim_create_augroup("checktime", { clear = true }),
+    callback = function()
+        if vim.fn.getcmdwintype() == "" and vim.bo.buftype == "" then
+            vim.cmd.checktime()
+        end
+    end,
+})
 
 -- Misc
 vim.opt.clipboard = "unnamedplus" -- Use system clipboard

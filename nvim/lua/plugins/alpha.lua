@@ -32,7 +32,7 @@ return {
                     Snacks.picker.grep()
                 end),
                 button("r", get_icon("History") .. "  Recent Files", function()
-                    Snacks.picker.grep()
+                    Snacks.picker.recent()
                 end),
                 button("l", get_icon("Git") .. "  Lazygit", function()
                     Snacks.lazygit()
