@@ -4,9 +4,10 @@ vim.keymap.set("v", "p", "P")
 vim.keymap.set("n", "<C-s>", "<Cmd>w<CR>")
 vim.keymap.set("i", "<C-s>", "<Cmd>w<CR>")
 
--- Better move
-vim.keymap.set("n", "j", "gj")
-vim.keymap.set("n", "k", "gk")
+-- Better move: by display lines, but by real lines with a count (e.g. `5j`),
+-- so relative line numbers stay usable
+vim.keymap.set("n", "j", "v:count == 0 ? 'gj' : 'j'", { expr = true })
+vim.keymap.set("n", "k", "v:count == 0 ? 'gk' : 'k'", { expr = true })
 
 -- Remove highlight
 vim.keymap.set("n", "<Leader><Space><Space>", "<Cmd>nohlsearch<CR>")
