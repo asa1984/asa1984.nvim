@@ -5,6 +5,9 @@ return {
         dir = "@gitsigns_nvim@",
         event = { "BufRead", "BufNewFile" },
         opts = {
+            -- `setqflist()` would open Trouble with its v2 mode name
+            -- ("quickfix"), which Trouble v3 rejects. Use the quickfix window.
+            trouble = false,
             on_attach = function(bufnr)
                 local gitsigns = require("gitsigns")
                 -- Other hunk actions: `:Gitsigns <action>`, or CodeDiff.
