@@ -7,29 +7,29 @@ return {
     config = function()
         local colors = require("tokyonight.colors").setup()
         require("scrollbar").setup({
-            hide_if_all_visible = true,
-            excluded_buftypes = {
-                "TelescopePrompt",
-                "neo-tree",
-                "nofile",
-                "noice",
-                "notify",
-                "prompt",
-                "terminal",
+            -- Keyed tables add to the defaults (`terminal` buffers, `noice`,
+            -- `TelescopePrompt`, ... filetypes) instead of replacing them.
+            exclude = {
+                buftypes = { nofile = true, prompt = true },
+                filetypes = { ["neo-tree"] = true, notify = true },
             },
-            handle = { color = colors.bg_highlight },
             marks = {
-                Search = { color = colors.orange },
-                Error = { color = colors.error },
-                Warn = { color = colors.warning },
-                Info = { color = colors.info },
-                Hint = { color = colors.hint },
-                Misc = { color = colors.purple },
+                Search = { highlight = { fg = colors.orange } },
+                Error = { highlight = { fg = colors.error } },
+                Warn = { highlight = { fg = colors.warning } },
+                Info = { highlight = { fg = colors.info } },
+                Hint = { highlight = { fg = colors.hint } },
+                Misc = { highlight = { fg = colors.purple } },
+            },
+            scrollbar = {
+                hide_if_all_visible = true,
+                thumb = { highlight = { bg = colors.bg_highlight } },
             },
         })
 
-        -- Search highlight
-        require("scrollbar.handlers.search").setup({ -- wrapper for hlslens.nvim
+        -- Search lens. The scrollbar reads the native search for its marks, so
+        -- hlslens only shows the match count next to each match.
+        require("hlslens").setup({
             calm_down = true,
         })
     end,
