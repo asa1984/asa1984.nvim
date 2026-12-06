@@ -4,6 +4,10 @@ return {
     event = "VeryLazy",
     opts = {
         preset = "helix",
+        spec = {
+            { "<leader>g", group = "Git / review" },
+            { "<leader>h", group = "Hunk" },
+        },
     },
     keys = {
         {

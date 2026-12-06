@@ -7,6 +7,7 @@
     # Neovim plugin dependencies
     ripgrep
     lazygit
+    gh # octo.nvim
 
     # Configuration formats
     yaml-language-server

@@ -71,8 +71,10 @@ let
     luasnip
 
     # Git
+    codediff-nvim
     gitsigns-nvim
     gitlinker-nvim
+    octo-nvim
 
     # UI
     alpha-nvim
