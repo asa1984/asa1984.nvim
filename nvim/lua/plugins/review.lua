@@ -25,16 +25,15 @@ return {
                 line_stats = { enabled = true },
             },
         },
+        -- Inside the view, `g?` lists its keymaps (hunk stage/discard, ...).
         keys = {
             { "<leader>gd", "<cmd>CodeDiff<cr>", desc = "Review uncommitted changes" },
             { "<leader>gD", codediff_branch, desc = "Review branch changes" },
-            { "<leader>gh", "<cmd>CodeDiff history %<cr>", desc = "History of current file" },
-            { "<leader>gh", ":CodeDiff history<cr>", mode = "x", desc = "History of selected lines" },
-            { "<leader>gH", "<cmd>CodeDiff history<cr>", desc = "Repository history" },
         },
     },
 
-    -- GitHub pull requests and issues: review comments, approval and replies
+    -- GitHub pull requests and issues: review comments, approval and replies.
+    -- `:Octo` alone opens a picker of its actions.
     {
         name = "octo.nvim",
         dir = "@octo_nvim@",
@@ -48,12 +47,6 @@ return {
             picker = "snacks",
             enable_builtin = true,
             default_merge_method = "merge",
-        },
-        keys = {
-            { "<leader>go", "<cmd>Octo<cr>", desc = "GitHub actions (Octo)" },
-            { "<leader>gp", "<cmd>Octo pr list<cr>", desc = "List pull requests" },
-            { "<leader>gr", "<cmd>Octo review<cr>", desc = "Review pull request of current branch" },
-            { "<leader>gi", "<cmd>Octo issue list<cr>", desc = "List issues" },
         },
     },
 }

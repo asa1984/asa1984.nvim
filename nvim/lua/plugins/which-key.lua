@@ -5,8 +5,7 @@ return {
     opts = {
         preset = "helix",
         spec = {
-            { "<leader>g", group = "Git / review" },
-            { "<leader>h", group = "Hunk" },
+            { "<leader>g", group = "Git" },
         },
     },
     keys = {
